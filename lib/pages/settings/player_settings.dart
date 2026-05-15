@@ -483,9 +483,10 @@ class _PlayerSettingsPageState extends State<PlayerSettingsPage> {
                 ),
                 SettingsTile.switchTile(
                   onToggle: (value) {
-                    setting.put(SettingBoxKey.autoSkipOP, value);
+                    final v = value ?? !autoSkipOP;
+                    setting.put(SettingBoxKey.autoSkipOP, v);
                     setState(() {
-                      autoSkipOP = value;
+                      autoSkipOP = v;
                     });
                   },
                   title: Text('自动跳过片头', style: TextStyle(fontFamily: fontFamily)),
@@ -497,9 +498,10 @@ class _PlayerSettingsPageState extends State<PlayerSettingsPage> {
                 ),
                 SettingsTile.switchTile(
                   onToggle: (value) {
-                    setting.put(SettingBoxKey.autoSkipED, value);
+                    final v = value ?? !autoSkipED;
+                    setting.put(SettingBoxKey.autoSkipED, v);
                     setState(() {
-                      autoSkipED = value;
+                      autoSkipED = v;
                     });
                   },
                   title: Text('自动跳过片尾', style: TextStyle(fontFamily: fontFamily)),
