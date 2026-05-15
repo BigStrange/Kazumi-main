@@ -482,7 +482,7 @@ class _PlayerSettingsPageState extends State<PlayerSettingsPage> {
                   title: Text('左右方向键的快进/快退秒数', style: TextStyle(fontFamily: fontFamily)),
                 ),
                 SettingsTile.switchTile(
-                  onPressed: (value) {
+                  onToggle: (value) {
                     setting.put(SettingBoxKey.autoSkipOP, value);
                     setState(() {
                       autoSkipOP = value;
@@ -493,10 +493,10 @@ class _PlayerSettingsPageState extends State<PlayerSettingsPage> {
                     '自动跳过前$skipOPTime秒（每集前3集默认启用）',
                     style: TextStyle(fontFamily: fontFamily),
                   ),
-                  value: autoSkipOP,
+                  initialValue: autoSkipOP,
                 ),
                 SettingsTile.switchTile(
-                  onPressed: (value) {
+                  onToggle: (value) {
                     setting.put(SettingBoxKey.autoSkipED, value);
                     setState(() {
                       autoSkipED = value;
@@ -507,7 +507,7 @@ class _PlayerSettingsPageState extends State<PlayerSettingsPage> {
                     '自动跳过片尾前$skipEDTime秒',
                     style: TextStyle(fontFamily: fontFamily),
                   ),
-                  value: autoSkipED,
+                  initialValue: autoSkipED,
                 ),
                 SettingsTile.navigation(
                   onPressed: (_) async {
