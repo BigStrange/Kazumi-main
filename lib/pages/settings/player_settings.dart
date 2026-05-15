@@ -483,7 +483,7 @@ class _PlayerSettingsPageState extends State<PlayerSettingsPage> {
                 ),
                 SettingsTile.switchTile(
                   onToggle: (value) {
-                    final v = value ?? !autoSkipOP;
+                    final bool v = value ?? !autoSkipOP;
                     setting.put(SettingBoxKey.autoSkipOP, v);
                     setState(() {
                       autoSkipOP = v;
@@ -498,7 +498,7 @@ class _PlayerSettingsPageState extends State<PlayerSettingsPage> {
                 ),
                 SettingsTile.switchTile(
                   onToggle: (value) {
-                    final v = value ?? !autoSkipED;
+                    final bool v = value ?? !autoSkipED;
                     setting.put(SettingBoxKey.autoSkipED, v);
                     setState(() {
                       autoSkipED = v;
